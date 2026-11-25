@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 class Bullet(Sprite):
     """Used to create bullets for the player to shoot."""
 
-    def __init__(self, game: "AlienInvasion"):
+    def __init__(self, game: "AlienInvasion", penetration: int):
         """Used to create bullets."""
         super().__init__()
         self.screen = game.screen
@@ -27,6 +27,8 @@ class Bullet(Sprite):
         self.rect = self.image.get_rect()
         self.rect.midtop = game.ship.rect.midtop
         self.y = float(self.rect.y)
+
+        self.penetration = penetration
 
     def update(self):
         """Used to update a bullet's position."""
