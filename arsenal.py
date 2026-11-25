@@ -39,7 +39,7 @@ class Arsenal:
     def fire_bullet(self):
         """Used to calculate if the player can shoot bullets."""
         if len(self.arsenal) < self.settings.bullet_amount:
-            new_bullet = Bullet(self.game)
+            new_bullet = Bullet(self.game, self.settings.bullet_amount)
             self.arsenal.add(new_bullet)
             return True
 
