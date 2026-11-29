@@ -64,10 +64,12 @@ class FireRateSelector:
                 if event.type == pygame.KEYUP:
                     if event.key == pygame.K_1:
                         self.settings.bullet_amount = self.chosen_fire_rates[0].amount_of_bullets
+                        self.settings.bullet_penetration = self.chosen_fire_rates[0].penetration
                         selected = True
 
                     elif event.key == pygame.K_2:
                         self.settings.bullet_amount = self.chosen_fire_rates[1].amount_of_bullets
+                        self.settings.bullet_penetration = self.chosen_fire_rates[1].penetration
                         selected = True
 
             if selected == True:

@@ -106,7 +106,16 @@ class AlienFleet:
 
     def check_collisions(self, other_group):
         """Checks if the aliens are colliding with anything."""
-        return pygame.sprite.groupcollide(self.fleet, other_group, True, True)
+        
+        colliding_objects = pygame.sprite.groupcollide(self.fleet, other_group, True, False)
+        for bullet_list in colliding_objects.values():
+            for bullet in bullet_list:
+                if bullet.penetration > 1:
+                    bullet.penetration -= 1
+                else:
+                    bullet.kill()
+
+        return colliding_objects
 
     def check_fleet_bottom(self):
         """Checks if any aliens are colliding with the bottom of the screen."""

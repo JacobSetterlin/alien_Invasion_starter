@@ -42,6 +42,8 @@ class Settings:
         self.HUD_font_size = 20
         self.font_file = Path.cwd() / 'assets' / 'Fonts' / 'Silkscreen' / 'Silkscreen-Bold.ttf'
 
+        self.bullet_penetration = 1
+
     def initialize_dynamic_settings(self):
         """Used to set settings that are subject to changing with difficulties."""
         self.ship_speed = 5
@@ -50,7 +52,7 @@ class Settings:
         self.bullet_amount = 5
         self.bullet_w = 25
         self.bullet_h = 80
-        self.fleet_speed = 0
+        self.fleet_speed = 1
         self.fleet_drop_speed = 40
         self.alien_points = 50
 
