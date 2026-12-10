@@ -13,7 +13,7 @@ from arsenal import Arsenal
 from alien_fleet import AlienFleet
 from game_stats import GameStats
 from time import sleep
-#from button import Button
+from button import Button
 #from hud import HUD
 from fire_rate_selector import FireRateSelector
 
@@ -46,8 +46,8 @@ class AlienInvasion:
         self.alien_fleet = AlienFleet(self)
         self.alien_fleet.create_fleet()
 
-        #self.play_button = Button(self, 'Play')
-        self.game_active = True 
+        self.play_button = Button(self, 'Play')
+        self.game_active = False 
         
         pygame.mixer.init()
         self.laser_sound = pygame.mixer.Sound(self.settings.laser_sound)
@@ -124,7 +124,7 @@ class AlienInvasion:
         #self.HUD.draw()
 
         if not self.game_active:
-            #self.play_button.draw()
+            self.play_button.draw()
             pygame.mouse.set_visible(True)
 
         pygame.display.flip()
@@ -149,8 +149,8 @@ class AlienInvasion:
         """Checks if a button has been clicked."""
 
         mouse_pos = pygame.mouse.get_pos()
-        #if self.play_button.check_clicked(mouse_pos):
-            #self.restart_game()
+        if self.play_button.check_clicked(mouse_pos):
+            self.restart_game()
 
     def _check_keydown_events(self, event):
         """Checks if the player is pressing any buttons."""
